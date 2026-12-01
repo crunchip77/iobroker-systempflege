@@ -2,7 +2,7 @@
 
 Zusammenfassung der Diskussion im ioBroker-Forum: [Updates & Systempflege – geht das für Normalnutzer einfacher?](https://forum.iobroker.net/topic/85889/updates-systempflege-geht-das-für-normalnutzer-einfacher)
 
-> **Stand:** 27. November 2026 – die Diskussion läuft noch. Privat zusammengestellt, nichts Offizielles von ioBroker. Gedacht als Grundlage, falls die Punkte z. B. im Dev-Meeting besprochen werden. Mehrere Admin-Fixes sind am 27.11. gemergt, sie kommen mit der nächsten Admin-Version, nicht zwingend schon in 8.3.15.
+> **Stand:** 1. Dezember 2026 – die Diskussion läuft noch. Privat zusammengestellt, nichts Offizielles von ioBroker. Gedacht als Grundlage, falls die Punkte z. B. im Dev-Meeting besprochen werden. Ein Großteil der Admin-Änderungen steckt in **8.3.17** (aktuell 8.3.22).
 
 ## Worum es geht
 
@@ -15,12 +15,12 @@ Ein kuratiertes Gesamt-Release wie bei Debian oder Home Assistant passt nicht zu
 | Thema | Stand | Begründung |
 |------|------|-------------|
 | Widerspruch in der Update-Doku (Punkt 6) | erledigt | [ioBroker.docs #1013](https://github.com/ioBroker/ioBroker.docs/issues/1013), behoben mit [PR #1014](https://github.com/ioBroker/ioBroker.docs/pull/1014) |
-| Node nicht mehr empfohlen (Teil von Punkt 1) | erledigt im Admin (nächste Version) | [ioBroker.admin #3746](https://github.com/ioBroker/ioBroker.admin/issues/3746), gemergt mit [PR #3747](https://github.com/ioBroker/ioBroker.admin/pull/3747) (27.11.2026): Glocke plus Log. Systemstatus-Kachel hat Bluefox als eigenen PR zugesagt, noch nicht da |
-| OS-Version läuft aus (Teil von Punkt 1) | Issue da, noch nicht umgesetzt | [ioBroker.admin #3535](https://github.com/ioBroker/ioBroker.admin/issues/3535), Bluefox schlägt lokale Prüfung im js-controller vor. Weitere `iob diag`-Prüfungen sollen laut ihm dort bleiben |
-| Warnung vor Major-Update (Punkt 2) | erledigt im Admin (nächste Version) | [ioBroker.admin #3161](https://github.com/ioBroker/ioBroker.admin/issues/3161), gemergt mit [PR #3763](https://github.com/ioBroker/ioBroker.admin/pull/3763): Bestätigung wie auf der Konsole, Majors in der Liste „alle aktualisieren“ markiert |
-| Letztes Backup anzeigen, Backup vor Update, Hinweis „nur lokal“ (Punkt 3) | Issue da | [ioBroker.admin #3750](https://github.com/ioBroker/ioBroker.admin/issues/3750), noch ohne neue Antwort |
-| Vorherige Adapter-Version markieren (Punkt 7) | teilweise erledigt | [ioBroker.admin #3751](https://github.com/ioBroker/ioBroker.admin/issues/3751), [PR #3764](https://github.com/ioBroker/ioBroker.admin/pull/3764) gemergt: Hinweis im Dialog, dass nur der Code zurückkommt. Markierung „(previous)“ wartet auf [js-controller #3645](https://github.com/ioBroker/ioBroker.js-controller/issues/3645) |
-| Adapter braucht neuere Node, Plus installiert trotzdem (Punkt 10) | erledigt im Admin (nächste Version) | [ioBroker.admin #3753](https://github.com/ioBroker/ioBroker.admin/issues/3753), [PR #3762](https://github.com/ioBroker/ioBroker.admin/pull/3762) gemergt. [#3752](https://github.com/ioBroker/ioBroker.admin/issues/3752) geschlossen, gehörte dazu |
+| Node nicht mehr empfohlen (Teil von Punkt 1) | in Admin **8.3.17** | [ioBroker.admin #3746](https://github.com/ioBroker/ioBroker.admin/issues/3746) / [PR #3747](https://github.com/ioBroker/ioBroker.admin/pull/3747). Systemstatus-Kachel: Node-Check von Bluefox zugesagt, PR noch nicht da |
+| OS-Version läuft aus (Teil von Punkt 1) | Issue da, noch nicht umgesetzt | [ioBroker.admin #3535](https://github.com/ioBroker/ioBroker.admin/issues/3535). Keine neue Antwort auf den Kommentar zur Kachel |
+| Warnung vor Major-Update (Punkt 2) | in Admin **8.3.17** | [ioBroker.admin #3161](https://github.com/ioBroker/ioBroker.admin/issues/3161) / [PR #3763](https://github.com/ioBroker/ioBroker.admin/pull/3763) |
+| Letztes Backup anzeigen, Backup vor Update (Punkt 3) | in Admin **8.3.17**, Issue noch offen | Changelog zu [#3750](https://github.com/ioBroker/ioBroker.admin/issues/3750): Update-Dialoge und Übersicht zeigen das letzte BackItUp-Backup, Backup vor dem Update startbar. Hinweis „nur lokal“ steht so nicht im Changelog, Issue nicht geschlossen |
+| Vorherige Adapter-Version markieren (Punkt 7) | teilweise, Issue wieder offen | Hinweis im Dialog: Admin **8.3.17**. js-controller speichert `previousVersion` ([#3645](https://github.com/ioBroker/ioBroker.js-controller/issues/3645) / [PR #3667](https://github.com/ioBroker/ioBroker.js-controller/pull/3667), für js-controller 8). Admin-Markierung „(previous)“ liegt im Git, noch nicht in 8.3.22. [#3751](https://github.com/ioBroker/ioBroker.admin/issues/3751) offen: kein Hinweis nach Fehlstart, Dialog weiter Expertenmodus |
+| Adapter braucht neuere Node, Plus installiert trotzdem (Punkt 10) | in Admin **8.3.17** | [ioBroker.admin #3753](https://github.com/ioBroker/ioBroker.admin/issues/3753) / [PR #3762](https://github.com/ioBroker/ioBroker.admin/pull/3762). [#3752](https://github.com/ioBroker/ioBroker.admin/issues/3752) geschlossen |
 | Docker: Image-Tag statt `latest` (Punkt 8) | Issue da, PR zugesagt | [ioBroker.docs #1016](https://github.com/ioBroker/ioBroker.docs/issues/1016). Bluefox ergänzt `install/docker.md` (Backup, Tag merken, pull, up, Rollback) |
 | Eine Übersicht statt vier Stellen (Teil von Punkt 1) | an vorhandene Issues gehängt | Kommentare an [#3750](https://github.com/ioBroker/ioBroker.admin/issues/3750), [#1914](https://github.com/ioBroker/ioBroker.admin/issues/1914), [#3746](https://github.com/ioBroker/ioBroker.admin/issues/3746) |
 | `iob diag` in der Kachel „Systemstatus“ (Punkt 1) | an #3535 gehängt | Node-Check in der Kachel eigener PR (zugesagt). Rest (root, 32 Bit, Vorabversionen, leeres Backup-Verzeichnis, ausdrückliches „alles in Ordnung“) als Kommentar an [admin #3535](https://github.com/ioBroker/ioBroker.admin/issues/3535#issuecomment-7224474368) |
@@ -44,11 +44,11 @@ Dazu gehört, die verstreuten Infos an einer Stelle zu sammeln. Heute liegen let
 
 **Aus dem Thread:** Thomas Braun ([#53](https://forum.iobroker.net/post/1364694), [#31](https://forum.iobroker.net/post/1364633)), mcm1957: umsetzbar, wenn die Regeln definierbar sind ([#47](https://forum.iobroker.net/post/1364687)), OliverIO: prominent, ohne wiederholtes Wegklicken ([#45](https://forum.iobroker.net/post/1364684))
 
-**Status:** teilweise erledigt (Node-Meldung in der Glocke ab nächster Admin-Version). OS und restliche `iob diag`-Prüfungen weiter offen (#3535). Systemstatus-Kachel: Node-Check von Bluefox zugesagt, PR noch nicht da.
+**Status:** teilweise erledigt. Node-Meldung in der Glocke ab Admin **8.3.17**. OS und restliche `iob diag`-Prüfungen weiter offen (#3535, Kommentar ohne Antwort). Systemstatus-Kachel: Node-Check von Bluefox zugesagt, PR noch nicht da. Letztes Backup in der Übersicht ab 8.3.17 (#3750).
 
 Zwei Teile davon:
 
-- **Node-Version nicht mehr empfohlen:** Das Repository nennt `nodeJsRecommended`, eine Meldung gab es bisher aber nicht. Idee aus dem Thread: wiederkehrende Erinnerung plus Log-Eintrag, kein hartes Abschalten – mcm1957 ([#35](https://forum.iobroker.net/post/1364641)). → [ioBroker.admin #3746](https://github.com/ioBroker/ioBroker.admin/issues/3746), erledigt mit [PR #3747](https://github.com/ioBroker/ioBroker.admin/pull/3747) (gemergt 27.11.2026): Warnung im Log und Meldung in der Glocke, höchstens alle 7 Tage, bei Docker mit Hinweis auf ein neueres Image. Die Kachel „Systemstatus“ soll laut Bluefox in einem eigenen PR nicht mehr OK zeigen, wenn Node unter der Empfehlung liegt; der PR ist noch nicht da.
+- **Node-Version nicht mehr empfohlen:** Das Repository nennt `nodeJsRecommended`, eine Meldung gab es bisher aber nicht. Idee aus dem Thread: wiederkehrende Erinnerung plus Log-Eintrag, kein hartes Abschalten – mcm1957 ([#35](https://forum.iobroker.net/post/1364641)). → [ioBroker.admin #3746](https://github.com/ioBroker/ioBroker.admin/issues/3746), in Admin **8.3.17** ([PR #3747](https://github.com/ioBroker/ioBroker.admin/pull/3747)): Warnung im Log und Meldung in der Glocke, höchstens alle 7 Tage, bei Docker mit Hinweis auf ein neueres Image. Die Kachel „Systemstatus“ soll laut Bluefox in einem eigenen PR nicht mehr OK zeigen, wenn Node unter der Empfehlung liegt; der PR ist noch nicht da.
 - **OS-Version läuft aus:** Es gibt eine Meldung für Paket-Updates, aber keine, wenn die Debian-Version selbst ausläuft. → [ioBroker.admin #3535](https://github.com/ioBroker/ioBroker.admin/issues/3535) (von mcm1957), ergänzt um den Hinweis auf `distro-info` von Thomas Braun ([#31](https://forum.iobroker.net/post/1364633)). Im Issue schlägt Bluefox eine lokale Prüfung mit `distro-info` vor, als Meldung des js-controllers, die der Admin dann anzeigt. mcm1957 ist einverstanden, die Meldung soll wiederkommen (mindestens bei jedem Start), aber nicht täglich nerven. Noch nicht umgesetzt. Die übrigen `iob diag`-Punkte für die Kachel „Systemstatus“ (root, 32 Bit, Vorabversionen, leeres Backup-Verzeichnis, ausdrückliches „alles in Ordnung“) sind dort als [Kommentar](https://github.com/ioBroker/ioBroker.admin/issues/3535#issuecomment-7224474368) vorgeschlagen, weil Bluefox die restlichen Checks in diesem Issue belassen will.
 
 Verwandt, zum Node-Update aus dem Admin: [ioBroker.admin #2553](https://github.com/ioBroker/ioBroker.admin/issues/2553) (Dialogtext missverständlich, der Knopf aktualisiert nur innerhalb der installierten Hauptversion) und [#3152](https://github.com/ioBroker/ioBroker.admin/issues/3152) (bei einer neuen Hauptversion zeigt der Knopf ein Update an, führt es aber nicht aus)
@@ -61,17 +61,17 @@ Verwandt, zum Node-Update aus dem Admin: [ioBroker.admin #2553](https://github.c
 
 **Aus dem Thread:** Vorschlag von mcm1957 ([#44](https://forum.iobroker.net/post/1364681))
 
-**Status:** erledigt im Admin (nächste Version) → [ioBroker.admin #3161](https://github.com/ioBroker/ioBroker.admin/issues/3161), [PR #3763](https://github.com/ioBroker/ioBroker.admin/pull/3763) gemergt am 27.11.2026. Bestätigung bei Major-Wechsel wie auf der Konsole, Majors in der Liste „alle aktualisieren“ markiert.
+**Status:** in Admin **8.3.17** → [ioBroker.admin #3161](https://github.com/ioBroker/ioBroker.admin/issues/3161), [PR #3763](https://github.com/ioBroker/ioBroker.admin/pull/3763). Bestätigung bei Major-Wechsel wie auf der Konsole, Majors in der Liste „alle aktualisieren“ markiert.
 
 ### 3. Backup vor dem Controller-Update per Knopf
 
-**Heute:** Der Admin-Dialog zum Controller-Update empfiehlt `iob backup` als ersten Schritt, aber nur in der Anleitung fürs Terminal. Wer das Update per Knopf im Admin startet, bekommt keine Sicherung: Der Upgrade-Manager des js-controllers stoppt den Controller, installiert die neue Version und startet neu, ein Backup-Schritt ist nicht dabei. Automatisch gesichert werden sonst nur Objekte und States (bei der Standard-Datenbank jsonl alle 2 Stunden, bei Redis nicht).
+**Heute (ab Admin 8.3.17):** Update-Dialoge und Übersicht zeigen das letzte Backup von BackItUp, vor dem Update kann ein Backup gestartet werden ([Changelog](https://github.com/ioBroker/ioBroker.admin/releases/tag/v8.3.17) zu #3750). Der Upgrade-Manager des js-controllers selbst enthält weiter keinen automatischen Backup-Schritt. Automatisch gesichert werden sonst Objekte und States (jsonl alle 2 Stunden, Redis nicht) bzw. BackItUp.
 
 **Vorschlag:** Vor dem Update per Knopf anbieten, `iob backup` auszuführen. Einrichten muss der Nutzer dafür nichts, der Befehl ist eingebaut.
 
 **Aus dem Thread:** mcm1957 ([#44](https://forum.iobroker.net/post/1364681)), OliverIO ([#45](https://forum.iobroker.net/post/1364684))
 
-**Status:** → [ioBroker.admin #3750](https://github.com/ioBroker/ioBroker.admin/issues/3750) (letztes Backup im Update-Dialog und in der Übersicht anzeigen, Backup vor dem Update anbieten). mcm1957 hat darum gebeten ([#56](https://forum.iobroker.net/post/1364786)). Kommentar dort: Hinweis, wenn das Backup nur auf demselben Gerät liegt (BackItUp sichert ab Werk lokal, `iob backup` ebenfalls).
+**Status:** Kern in Admin **8.3.17**, Issue [#3750](https://github.com/ioBroker/ioBroker.admin/issues/3750) noch offen (kein Schließen, keine Antwort). Der Kommentar zum Hinweis „nur lokal“ ist damit vermutlich noch offen.
 
 **Verwandt:** [ioBroker.admin #1914](https://github.com/ioBroker/ioBroker.admin/issues/1914) – ein verfügbares js-controller-Update auffälliger im Admin anzeigen
 
@@ -103,11 +103,11 @@ Verwandt, zum Node-Update aus dem Admin: [ioBroker.admin #2553](https://github.c
 
 ### 7. Rückweg nach einem Adapter-Update
 
-**Heute:** Absturzschleifen werden gestoppt und in der Glocke gemeldet. Eine ältere Version installiert man nur im Expertenmodus. Die vorher installierte Version merkt sich der Admin nicht.
+**Heute:** Absturzschleifen werden gestoppt und in der Glocke gemeldet. Hinweis im Dialog, dass ein Downgrade nur den Code ersetzt: Admin **8.3.17**. js-controller 8 speichert `common.previousVersion` / `previousInstalledFrom` ([PR #3667](https://github.com/ioBroker/ioBroker.js-controller/pull/3667)). Die Markierung „(previous)“ im Admin liegt im Git, noch nicht in 8.3.22. Der Dialog bleibt Expertenmodus.
 
-**Vorschlag:** Nach dem Update kurz sagen, ob die Instanz wieder läuft. Wenn nicht: vorherige Version nennen und den Dialog „bestimmte Version installieren“ anbieten, auch ohne Expertenmodus. Der Code kommt zurück, Objekte und States nicht – das muss im Dialog stehen.
+**Vorschlag (offen):** Nach fehlgeschlagenem Start auf die vorherige Version hinweisen.
 
-**Status:** teilweise erledigt → [ioBroker.admin #3751](https://github.com/ioBroker/ioBroker.admin/issues/3751), [PR #3764](https://github.com/ioBroker/ioBroker.admin/pull/3764) gemergt. Im Dialog steht, dass ein Downgrade nur den Code ersetzt, nicht Objekte/States. Die Markierung „(previous)“ kommt erst, wenn der js-controller die alte Version speichert: [js-controller #3645](https://github.com/ioBroker/ioBroker.js-controller/issues/3645) (offen). Den Knopf für die Version aus dem Repository gibt es laut Bluefox schon ohne Expertenmodus.
+**Status:** [#3751](https://github.com/ioBroker/ioBroker.admin/issues/3751) wieder offen. Bluefox: Hinweis nach Fehlstart und Expertenmodus sind nicht Teil des bisherigen Fixes.
 
 ### 8. Docker: Image-Tag statt `latest`
 
@@ -119,13 +119,13 @@ Verwandt, zum Node-Update aus dem Admin: [ioBroker.admin #2553](https://github.c
 
 ### 9. Adapter-Updates nach Größe gruppieren
 
-Siehe Punkt 2. Die Markierung in der Liste „alle aktualisieren“ ist mit [#3161](https://github.com/ioBroker/ioBroker.admin/issues/3161) / [PR #3763](https://github.com/ioBroker/ioBroker.admin/pull/3763) dabei. Die Glocke bleibt eine flache Liste.
+Siehe Punkt 2. Die Markierung in der Liste „alle aktualisieren“ ist ab Admin **8.3.17** dabei. Die Glocke bleibt eine flache Liste.
 
 ### 10. Adapter braucht neuere Node.js – Plus installiert trotzdem
 
 **Vorher:** Updates: Version rot, Bestätigen-Knopf im Dialog deaktiviert. Neuinstallation: Plus prüfte nur das Betriebssystem, npm brach mit exit 25 ab (Testhost Admin 8.3.15, js-controller 7.2.5, Node 22, Adapter aus latest mit `>= 24`).
 
-**Status:** erledigt im Admin (nächste Version) → [ioBroker.admin #3753](https://github.com/ioBroker/ioBroker.admin/issues/3753), [PR #3762](https://github.com/ioBroker/ioBroker.admin/pull/3762) gemergt am 27.11.2026. Plus wird deaktiviert, Hinweis welche Node nötig ist, Zeilen- und Kachelmodus gleich. [#3752](https://github.com/ioBroker/ioBroker.admin/issues/3752) ist geschlossen, das gehörte dazu.
+**Status:** in Admin **8.3.17** → [ioBroker.admin #3753](https://github.com/ioBroker/ioBroker.admin/issues/3753) / [PR #3762](https://github.com/ioBroker/ioBroker.admin/pull/3762). [#3752](https://github.com/ioBroker/ioBroker.admin/issues/3752) geschlossen.
 
 ## Gesehen bei Home Assistant (noch nicht diskutiert)
 
@@ -135,7 +135,7 @@ Was HA anders macht:
 
 | Bei Home Assistant | Bei ioBroker heute |
 |------|-------------|
-| Im Update-Dialog steht „Letztes automatisches Backup vor 6 Stunden“, daneben ein Schalter „Automatisches Backup vor dem Update“ (Voreinstellung wählbar, pro Update änderbar) | BackItUp kennt das letzte Backup (`backitup.0.history.iobrokerLastTime`), im Update-Dialog wird es nicht angezeigt. Siehe auch Punkt 3. → [ioBroker.admin #3750](https://github.com/ioBroker/ioBroker.admin/issues/3750) |
+| Im Update-Dialog steht „Letztes automatisches Backup vor 6 Stunden“, daneben ein Schalter „Automatisches Backup vor dem Update“ (Voreinstellung wählbar, pro Update änderbar) | Ab Admin 8.3.17: letztes BackItUp-Backup in Update-Dialogen und Übersicht, Backup vor dem Update startbar. Issue [#3750](https://github.com/ioBroker/ioBroker.admin/issues/3750) noch offen (Hinweis „nur lokal“) |
 | Bei App-Updates „Backup der letzten Version behalten“ als Rückweg per Knopf | Einen solchen Rückweg gibt es nicht. Eine ältere Version lässt sich im Expertenmodus installieren („bestimmte Version installieren“), die Daten des Adapters kommen dabei aber nicht mit zurück. Die Liste dort markiert „aktuell“, „latest“ und „stable“, nicht die vorher installierte Version. Idee von mcm1957: die letzte Version dort markieren ([#56](https://forum.iobroker.net/post/1364786)). → [ioBroker.admin #3751](https://github.com/ioBroker/ioBroker.admin/issues/3751). Verwandt, aber nicht dasselbe: [ioBroker.admin #2973](https://github.com/ioBroker/ioBroker.admin/issues/2973) (Downgrade auf die Version im Repository, z. B. nach Wechsel von latest auf stable) |
 | Startet HA nach einem Core-Update nicht, spielt der Supervisor die alte Version zurück, sichert das Log und meldet das | Das Controller-Update per Knopf stoppt den Controller, installiert und startet neu. Ein Fehler wird gemeldet, ein Rücksprung auf die alte Version passiert nicht. mcm1957: „muss man sich ansehen“ ([#56](https://forum.iobroker.net/post/1364786)) |
 | Der Supervisor prüft stündlich, u. a. „kein aktuelles Backup“, Speicherplatz, Neustart nötig. Behobene Probleme verschwinden von selbst, ohne Probleme steht dort „Aktuell stehen keine Reparaturen an“ | Speicherplatz und „Neustart nötig“ meldet der js-controller auch in der Glocke. Eine zentrale Prüfung auf ein aktuelles Backup gibt es nicht (`iob diag` merkt in der noch nicht veröffentlichten Version ein leeres Backup-Verzeichnis an). Die Kachel „Systemstatus OK“ prüft nur, ob der Host antwortet. Siehe Punkt 1 |
